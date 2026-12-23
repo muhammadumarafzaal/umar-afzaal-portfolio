@@ -1,0 +1,262 @@
+@import "tailwindcss";
+
+@theme {
+  --color-void: #05060f;
+  --color-deep: #0a0c1c;
+  --color-raised: #11142a;
+  --color-line: #262a4a;
+  --color-violet: #7c3dff;
+  --color-violet-lit: #a98bff;
+  --color-cyan: #37e6f5;
+  --color-lavender: #cfc4ff;
+  --color-text: #f6f5ff;
+  --color-soft: #b4b5d2;
+
+  --font-sans: var(--font-archivo), system-ui, sans-serif;
+
+  --text-display: clamp(2.5rem, 5.1vw, 5.75rem);
+  --text-title: clamp(2rem, 3.9vw, 3.75rem);
+  --text-name: clamp(1.75rem, 2.7vw, 2.6rem);
+  --text-lead: clamp(1.0625rem, 1.25vw, 1.25rem);
+
+  --radius-panel: 1.25rem;
+  --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Text beside the 3D object. The scenes make the same portrait or landscape choice. */
+@custom-variant split (@media (min-width: 64rem) and (orientation: landscape));
+
+@layer base {
+  html {
+    background: var(--color-void);
+    color: var(--color-text);
+    color-scheme: dark;
+    scroll-padding-top: 5rem;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    overflow-x: clip;
+  }
+  ::selection {
+    background: var(--color-violet);
+    color: white;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-cyan);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  button {
+    cursor: pointer;
+  }
+  * {
+    scrollbar-color: var(--color-line) transparent;
+  }
+}
+
+/* One family, two widths: expanded for display, normal for reading. */
+@utility wide {
+  font-stretch: 122%;
+  font-weight: 620;
+  letter-spacing: -0.025em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+@utility shell {
+  width: 100%;
+  max-width: 88rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4.5vw, 4.5rem);
+}
+
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    min-height: 3rem;
+    padding: 0.7rem clamp(1.05rem, 4vw, 1.4rem);
+    border-radius: 999px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition:
+      background-color 0.25s,
+      border-color 0.25s,
+      box-shadow 0.35s;
+  }
+  .btn svg {
+    transition: transform 0.4s var(--ease-out-soft);
+  }
+  .btn:hover svg {
+    transform: translate(2px, 0);
+  }
+  .btn-primary {
+    background: var(--color-violet);
+    color: white;
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.28),
+      0 10px 40px -12px rgb(124 61 255 / 0.8);
+  }
+  .btn-primary:hover {
+    background: #6c2cf2;
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.28),
+      0 14px 50px -8px rgb(124 61 255 / 0.95);
+  }
+  .btn-quiet {
+    border: 1px solid #454b7c;
+    background: rgb(10 12 28 / 0.55);
+  }
+  .btn-quiet:hover {
+    border-color: var(--color-cyan);
+    background: rgb(17 20 42 / 0.9);
+  }
+
+  .link {
+    text-decoration: underline;
+    text-decoration-color: var(--color-violet);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.28em;
+    transition: text-decoration-color 0.2s;
+  }
+  .link:hover {
+    text-decoration-color: var(--color-cyan);
+  }
+
+  /* The project card leans toward the pointer; --rx, --ry, --mx, --my come from TiltCard. */
+  .tilt {
+    transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition: transform 0.5s var(--ease-out-soft);
+    transform-style: preserve-3d;
+  }
+  .tilt::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: radial-gradient(
+      26rem circle at var(--mx, 20%) var(--my, 0%),
+      var(--accent),
+      var(--color-line) 60%
+    );
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+    pointer-events: none;
+  }
+
+  .field {
+    width: 100%;
+    border-radius: 0.75rem;
+    border: 1px solid #454b7c;
+    background: var(--color-void);
+    padding: 0.75rem 1rem;
+    color: var(--color-text);
+    transition: border-color 0.2s;
+  }
+  .field:hover {
+    border-color: #666da8;
+  }
+  .field[aria-invalid="true"] {
+    border-color: #ff8ba0;
+  }
+
+  .answer > * + * {
+    margin-top: 0.65rem;
+  }
+  .answer ul,
+  .answer ol {
+    padding-left: 1.15rem;
+  }
+  .answer ul {
+    list-style: disc;
+  }
+  .answer ol {
+    list-style: decimal;
+  }
+  .answer li + li {
+    margin-top: 0.25rem;
+  }
+  .answer li::marker {
+    color: var(--color-violet-lit);
+  }
+  .answer a {
+    text-decoration: underline;
+    text-decoration-color: var(--color-violet-lit);
+    text-underline-offset: 0.2em;
+  }
+  .answer code {
+    font-size: 0.9em;
+    background: var(--color-void);
+    padding: 0.1em 0.35em;
+    border-radius: 0.3em;
+  }
+  .answer pre {
+    overflow-x: auto;
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(1.75rem);
+    opacity: 0;
+  }
+}
+/* The headline is the largest paint, so it moves but never starts invisible. */
+@keyframes slide {
+  from {
+    transform: translateY(1.75rem);
+  }
+}
+@keyframes scene-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes think {
+  0%,
+  70%,
+  100% {
+    opacity: 0.3;
+    transform: none;
+  }
+  35% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+}
+
+@layer utilities {
+  .rise {
+    animation: rise 1.1s var(--ease-out-soft) backwards;
+  }
+  .slide {
+    animation: slide 1.1s var(--ease-out-soft) backwards;
+  }
+  .scene-in {
+    animation: scene-in 1.4s ease-out backwards;
+  }
+  .think {
+    animation: think 1.1s infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .tilt {
+    transform: none;
+  }
+}
