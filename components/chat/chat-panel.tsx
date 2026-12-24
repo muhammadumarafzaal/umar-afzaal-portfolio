@@ -187,6 +187,7 @@ export default function ChatPanel({ chat, onClose }: { chat: ReturnType<typeof u
             </button>
           )}
         </div>
+        <p className="px-1 pt-2 text-sm text-soft">AI can make mistakes, and chats may be logged. Please don&apos;t share personal details.</p>
       </form>
     </motion.div>
   );

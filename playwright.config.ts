@@ -29,15 +29,15 @@ export default defineConfig({
       command: "npx next start -p 3100",
       url: "http://localhost:3100",
       reuseExistingServer: !ci,
-      env: { ANTHROPIC_API_KEY: "", RESEND_API_KEY: "" },
+      env: { OPENROUTER_API_KEY: "", ANTHROPIC_API_KEY: "", RESEND_API_KEY: "" },
     },
     { command: "node tests/mock-provider.mjs", url: "http://127.0.0.1:3199/health", reuseExistingServer: !ci },
     {
-      // Fake keys and a local stand-in for Claude and Resend exercise the live paths.
+      // Fake keys and a local stand-in for OpenRouter and Resend exercise the live paths.
       command: "npx next start -p 3101",
       url: "http://localhost:3101",
       reuseExistingServer: !ci,
-      env: { ANTHROPIC_API_KEY: "test-key", ANTHROPIC_BASE_URL: "http://127.0.0.1:3199", RESEND_API_KEY: "test-key", RESEND_BASE_URL: "http://127.0.0.1:3199", CONTACT_FROM: "", CONTACT_TO: "" },
+      env: { OPENROUTER_API_KEY: "test-key", OPENROUTER_BASE_URL: "http://127.0.0.1:3199", OPENROUTER_MODEL: "", RESEND_API_KEY: "test-key", RESEND_BASE_URL: "http://127.0.0.1:3199", CONTACT_FROM: "", CONTACT_TO: "" },
     },
   ],
 });

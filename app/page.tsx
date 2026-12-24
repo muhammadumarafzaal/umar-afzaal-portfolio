@@ -33,7 +33,7 @@ export default function Home() {
       <footer className="border-t border-line">
         <div className="shell flex flex-wrap justify-between gap-x-8 gap-y-2 pb-24 pt-8 text-soft sm:pb-8 sm:pr-56">
           <p>{profile.name}</p>
-          <p>Built with Next.js, Three.js and Claude</p>
+          <p>Built with Next.js and Three.js</p>
         </div>
       </footer>
       <Assistant />

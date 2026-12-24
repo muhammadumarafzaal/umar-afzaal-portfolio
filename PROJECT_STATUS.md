@@ -1,6 +1,6 @@
 # Project status
 
-Last updated: 24 December 2026
+Last updated: 25 December 2026
 
 | Area | Status |
 | --- | --- |
@@ -8,7 +8,8 @@ Last updated: 24 December 2026
 | Lint, types, production build | Passing |
 | Tests at desktop, tablet and phone sizes | Passing. Three are skipped as not applicable at that size |
 | Contact email | Tested against a local mock. **Needs a Resend key to send for real**, see the README |
-| Assistant with a real Claude key | **Not tested.** The live path was tested against a local mock only |
+| Assistant on NVIDIA Nemotron 3.5 Super VL (OpenRouter) | Working, tested with a real key |
+| Assistant on Claude, the alternative | **Not tested with a real key**, only against a local mock |
 | Final-year project | Shown as "In progress". Add its title and details in `lib/portfolio.ts` |
 | Vercel deployment | **Waiting for a Vercel sign-in** |
 
@@ -18,11 +19,11 @@ Last updated: 24 December 2026
 npx vercel login
 npx vercel link --project umarafzaal
 npx vercel env add RESEND_API_KEY production      # contact form emails
-npx vercel env add ANTHROPIC_API_KEY production   # optional, turns on live answers
+npx vercel env add OPENROUTER_API_KEY production  # live AI answers
 npx vercel --prod
 ```
 
-Before turning on live answers, set a spend limit in the Claude Console. For rate limits that hold across Vercel instances, add the two Upstash variables from `.env.example`.
+For rate limits that hold across Vercel instances, add the two Upstash variables from `.env.example`.
 
 ## Measured
 

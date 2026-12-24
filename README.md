@@ -16,7 +16,7 @@ A 3D portfolio for an AI Engineer working on agentic systems, RAG and LLMOps. It
 
 **Ask Umar's AI Assistant**
 
-- Streams answers from Claude through a server route. The key never reaches the browser.
+- Streams answers from NVIDIA Nemotron 3.5 Super VL, through OpenRouter and a server route. The key never reaches the browser.
 - Without a key, or if the provider fails, it answers from the same knowledge base without a model.
 - Says "I can't confirm that" for anything outside the knowledge base.
 - Protected by same-origin checks, Zod validation, body limits, per-visitor rate limits, a daily cap and prompt-injection screening.
@@ -35,6 +35,12 @@ npm run dev        # http://localhost:3000
 ```
 
 No configuration is required. To turn on live AI answers or email delivery, copy `.env.example` to `.env.local` and fill in what you need.
+
+### Turn on live AI answers
+
+Create a key at [openrouter.ai/keys](https://openrouter.ai/keys) and set `OPENROUTER_API_KEY` in `.env.local` and in the hosting provider's environment variables. The default model is `nvidia/nemotron-3.5-super-vl:free`; `OPENROUTER_MODEL` changes it.
+
+The free model has a daily request limit, and NVIDIA logs what is sent to it, so the chat asks visitors not to share personal details. Past the limit, answers come from the knowledge base. To use Claude, set `ANTHROPIC_API_KEY` and leave the OpenRouter key empty.
 
 ### Receive contact messages by email
 
@@ -68,7 +74,7 @@ components/three/    WebGL scenes and shared lighting
 components/sections/ Page sections
 components/chat/     Assistant UI and streaming client
 lib/                 Content, knowledge base, validation, rate limiting
-tests/               Unit, API and browser tests, plus a local mock of the Claude and Resend APIs
+tests/               Unit, API and browser tests, plus a local mock of the OpenRouter, Claude and Resend APIs
 ```
 
 ## Performance and accessibility
@@ -78,4 +84,4 @@ tests/               Unit, API and browser tests, plus a local mock of the Claud
 - All content is HTML, so nothing depends on the 3D scenes.
 - Automated axe checks run at three screen sizes.
 
-Built with Next.js, React Three Fiber, Tailwind CSS, Framer Motion and the Anthropic SDK.
+Built with Next.js, React Three Fiber, Tailwind CSS, Framer Motion and NVIDIA Nemotron on OpenRouter.
