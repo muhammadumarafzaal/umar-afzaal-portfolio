@@ -11,7 +11,8 @@ Umar's agents share one pattern: act, check the result, correct, repeat. Correct
 3. **Sections:** project evidence graphics, experience, toolkit, contact.
 4. **Assistant:** knowledge base, streaming API, abuse protection, chat UI.
 5. **Quality:** tests, accessibility, performance, fallbacks.
-6. **Release:** GitHub repository, Vercel deployment.
+6. **Second round:** rotating titles, CodeMind AI and ChatVerse, more builds, research, GitHub slider, CV download.
+7. **Release:** GitHub repository, Vercel deployment.
 
 ## Decisions
 
@@ -19,6 +20,8 @@ Umar's agents share one pattern: act, check the result, correct, repeat. Correct
 | --- | --- |
 | Whole knowledge base in a cached system prompt, no vector search | It is only a few thousand tokens. Retrieval would add a way to miss facts |
 | Keyword matching for the no-key fallback | It returns prewritten answers word for word, so it can't invent anything |
+| Repository list loaded on the server and refreshed every ten minutes | Visitors never hit GitHub's rate limit, and a failed refresh keeps the last good page |
+| Research shown as reports and a replication | They are course work. Calling them publications would be untrue |
 | GSAP left out | Framer Motion, Lenis and the render loop cover all the motion |
 | Light sprites instead of a bloom pass | Keeps scenes near 60 fps on integrated graphics |
 | Labels drawn in HTML over the canvas | Drei's `Html` threw errors when unmounted under React 19.3 |
