@@ -60,7 +60,7 @@ export const projects: Project[] = [
       rows: [
         { label: "MRR@10", before: 0.318, after: 0.435 },
         { label: "Hit@1", before: 0.229, after: 0.357 },
-        { label: "Roman Urdu Recall@10", before: 0.17, after: 0.69 },
+        { label: "Roman Urdu Recall@10", before: 0.2, after: 0.69 },
       ],
     },
     flow: ["Guard", "Understand", "Retrieve", "Rerank and grade", "Generate", "Verify", "Cite"],
