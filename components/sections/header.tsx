@@ -6,6 +6,8 @@ import { Menu, X } from "lucide-react";
 const links = [
   { href: "#systems", label: "Systems" },
   { href: "#work", label: "Work" },
+  { href: "#research", label: "Research" },
+  { href: "#github", label: "GitHub" },
   { href: "#experience", label: "Experience" },
   { href: "#contact", label: "Contact" },
 ];

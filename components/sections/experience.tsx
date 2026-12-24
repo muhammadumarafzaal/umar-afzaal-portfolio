@@ -1,12 +1,18 @@
-import { education, experience, skills } from "@/lib/portfolio";
+import { Download } from "lucide-react";
+import { education, experience, profile, skills } from "@/lib/portfolio";
 
 export function Experience() {
   return (
     <section id="experience" aria-labelledby="experience-title" className="relative border-t border-line bg-deep py-24 md:py-32">
       <div className="shell">
-        <h2 id="experience-title" className="wide text-title">
-          Experience
-        </h2>
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <h2 id="experience-title" className="wide text-title">
+            Experience
+          </h2>
+          <a href={profile.cv} download className="btn btn-quiet">
+            Download CV <Download size={18} aria-hidden />
+          </a>
+        </div>
         <ol className="mt-12 md:mt-16">
           {experience.map((job) => (
             <li key={job.company} className="grid gap-x-12 gap-y-5 border-t border-line py-10 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
