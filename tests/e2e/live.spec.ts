@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { ask } from "./helpers";
+import { ask, freshIp } from "./helpers";
 
 test.describe.configure({ mode: "serial" });
 const base = "http://localhost:3101";
@@ -29,4 +29,20 @@ test("reports an answer that is cut off", async ({ request }) => {
 
 test("explains a refusal", async ({ request }) => {
   expect((await ask(request, base, "[refuse]")).text).toContain("I can't help with that one");
+});
+
+test("emails a contact message to Umar, with replies going to the visitor", async ({ request }) => {
+  const res = await request.post(`${base}/api/contact`, {
+    headers: { origin: base, "x-forwarded-for": freshIp() },
+    data: { name: "Test Visitor", email: "visitor@example.com", message: "Hello, I saw your projects." },
+  });
+  expect(res.status()).toBe(200);
+  const email = await (await request.get("http://127.0.0.1:3199/last-email")).json();
+  expect(email).toMatchObject({
+    authorization: "Bearer test-key",
+    to: ["umarafzaal182@gmail.com"],
+    reply_to: "visitor@example.com",
+    subject: "Portfolio message from Test Visitor",
+  });
+  expect(email.text).toContain("Hello, I saw your projects.");
 });

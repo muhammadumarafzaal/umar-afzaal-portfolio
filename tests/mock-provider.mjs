@@ -1,7 +1,8 @@
-/** A local stand-in for the Claude Messages API. It never leaves this machine. */
+/** A local stand-in for the Claude Messages API and Resend's email API. It never leaves this machine. */
 import http from "node:http";
 
 let last = null;
+let lastEmail = null;
 
 http
   .createServer(async (req, res) => {
@@ -9,6 +10,12 @@ http
     if (req.url === "/last") return res.end(JSON.stringify(last));
     let raw = "";
     for await (const chunk of req) raw += chunk;
+    if (req.url === "/last-email") return res.end(JSON.stringify(lastEmail));
+    if (req.url === "/emails") {
+      lastEmail = { authorization: req.headers.authorization, ...JSON.parse(raw) };
+      res.writeHead(200, { "content-type": "application/json" });
+      return res.end(JSON.stringify({ id: "email_1" }));
+    }
     last = JSON.parse(raw);
     const question = last.messages.at(-1).content;
 

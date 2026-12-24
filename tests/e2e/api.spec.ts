@@ -54,8 +54,14 @@ test("sends security headers", async ({ request }) => {
   expect(h["x-powered-by"]).toBeUndefined();
 });
 
+test("the CV downloads as a PDF", async ({ request }) => {
+  const res = await request.get(`${base}/Muhammad-Umar-Afzaal-CV.pdf`);
+  expect(res.headers()["content-type"]).toBe("application/pdf");
+  expect((await res.body()).subarray(0, 5).toString()).toBe("%PDF-");
+});
+
 test("metadata routes and stills are served", async ({ request }) => {
-  const paths = ["/robots.txt", "/sitemap.xml", "/icon.svg", "/opengraph-image.png", ...["hero", "network", "isnad", "patchpilot", "clinic", "safehire"].map((s) => `/stills/${s}.webp`)];
+  const paths = ["/robots.txt", "/sitemap.xml", "/icon.svg", "/opengraph-image.png", ...["hero", "network", "isnad", "patchpilot", "codemind", "clinic", "chatverse", "safehire"].map((s) => `/stills/${s}.webp`)];
   for (const p of paths) expect((await request.get(base + p)).status(), p).toBe(200);
   expect((await request.get(`${base}/nope`)).status()).toBe(404);
 });

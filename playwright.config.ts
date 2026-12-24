@@ -11,7 +11,9 @@ export default defineConfig({
   forbidOnly: ci,
   retries: ci ? 1 : 0,
   workers: 2,
-  timeout: 45_000,
+  timeout: 90_000,
+  // Without a GPU the 3D scenes slow the whole page, including streamed answers.
+  expect: { timeout: 15_000 },
   reporter: [["list"]],
   use: { baseURL: "http://localhost:3100", trace: "retain-on-failure" },
   projects: [
@@ -31,11 +33,11 @@ export default defineConfig({
     },
     { command: "node tests/mock-provider.mjs", url: "http://127.0.0.1:3199/health", reuseExistingServer: !ci },
     {
-      // A fake key and a local stand-in for the Claude API exercise the live path.
+      // Fake keys and a local stand-in for Claude and Resend exercise the live paths.
       command: "npx next start -p 3101",
       url: "http://localhost:3101",
       reuseExistingServer: !ci,
-      env: { ANTHROPIC_API_KEY: "test-key", ANTHROPIC_BASE_URL: "http://127.0.0.1:3199" },
+      env: { ANTHROPIC_API_KEY: "test-key", ANTHROPIC_BASE_URL: "http://127.0.0.1:3199", RESEND_API_KEY: "test-key", RESEND_BASE_URL: "http://127.0.0.1:3199", CONTACT_FROM: "", CONTACT_TO: "" },
     },
   ],
 });

@@ -2,7 +2,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { chromium, expect, test, type Page } from "@playwright/test";
 import { freshIp } from "./helpers";
 
-const links = ["isnad-ai", "PatchPilot", "ClinicAI-CRAG", "safehire-secdev"].map((r) => `https://github.com/muhammadumarafzaal/${r}`);
+const links = ["isnad-ai", "PatchPilot", "codemind-ai", "ClinicAI-CRAG", "chatverse-realtime-chat", "safehire-secdev"].map((r) => `https://github.com/muhammadumarafzaal/${r}`);
 let problems: string[] = [];
 
 test.beforeEach(async ({ page }) => {
@@ -17,7 +17,7 @@ const overflow = (page: Page) => page.evaluate(() => document.documentElement.sc
 test("renders every section without errors or sideways scroll", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Building Intelligent Systems. Engineering the Future.");
-  for (const id of ["systems", "work", "experience", "contact"]) {
+  for (const id of ["systems", "work", "builds", "research", "github", "experience", "contact"]) {
     await page.locator(`#${id}`).scrollIntoViewIfNeeded();
     await expect(page.locator(`#${id} h2`).first()).toBeVisible();
   }
@@ -31,7 +31,7 @@ test("renders every section without errors or sideways scroll", async ({ page })
 test("hero buttons and navigation go to their sections", async ({ page, isMobile }) => {
   await page.goto("/");
   await page.getByRole("link", { name: "Explore My Work" }).click();
-  await expect(page.getByRole("heading", { name: "Four systems, measured" })).toBeInViewport({ timeout: 8000 });
+  await expect(page.getByRole("heading", { name: "Six systems, up close" })).toBeInViewport({ timeout: 8000 });
   if (isMobile) await page.getByRole("button", { name: "Open menu" }).click();
   await page.getByRole("navigation").getByRole("link", { name: "Contact" }).click();
   await expect(page.getByRole("heading", { name: /build something/ })).toBeInViewport({ timeout: 8000 });
@@ -41,6 +41,33 @@ test("project links point to the repositories", async ({ page }) => {
   await page.goto("/");
   const hrefs = await page.getByRole("link", { name: /View code/ }).evaluateAll((els) => els.map((e) => (e as HTMLAnchorElement).href));
   expect(hrefs).toEqual(links);
+});
+
+test("hero titles change over time", async ({ page }) => {
+  await page.goto("/");
+  const titles = page.locator("#top .rise [aria-hidden]").first();
+  await expect(titles).toContainText("Software Engineer");
+  await expect(titles).toHaveText("LLMOps Engineer", { timeout: 8000 });
+});
+
+test("repository slider moves and filters", async ({ page }) => {
+  await page.goto("/");
+  const section = page.locator("#github");
+  await section.scrollIntoViewIfNeeded();
+  const cards = section.getByRole("listitem");
+  const all = await cards.count();
+  expect(all).toBeGreaterThan(40);
+  const next = section.getByRole("button", { name: "Next repositories" });
+  const previous = section.getByRole("button", { name: "Previous repositories" });
+  await expect(previous).toHaveAttribute("aria-disabled", "true");
+  await expect(cards.first()).toBeInViewport({ ratio: 0.5 });
+  await next.click();
+  await expect(cards.first()).not.toBeInViewport();
+  await previous.click();
+  await expect(cards.first()).toBeInViewport({ ratio: 0.5 });
+  await section.getByRole("button", { name: "JavaScript" }).click();
+  await expect.poll(() => cards.count()).toBeLessThan(all);
+  for (const line of await cards.locator("h3 + p").allTextContents()) expect(line).toContain("JavaScript");
 });
 
 test("choosing a node shows its explanation", async ({ page }) => {
