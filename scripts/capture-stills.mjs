@@ -25,7 +25,7 @@ await page.evaluate(() => {
 await page.waitForTimeout(2500);
 await save("network", await page.locator("#systems [data-scene]").boundingBox());
 
-for (const [i, name] of ["isnad", "patchpilot", "clinic", "safehire"].entries()) {
+for (const [i, name] of ["isnad", "patchpilot", "codemind", "clinic", "chatverse", "safehire"].entries()) {
   await page.evaluate((n) => {
     const r = document.querySelectorAll("[data-chapter]")[n].getBoundingClientRect();
     scrollTo({ top: scrollY + r.top + r.height / 2 - innerHeight / 2, behavior: "instant" });

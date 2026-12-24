@@ -263,3 +263,136 @@ export function Shell({ excite }: { excite: Excite }) {
   );
 }
 
+
+/** Lines of code that turn into a voice waveform and back. The lit line is the one being discussed. */
+export function Lines({ excite }: { excite: Excite }) {
+  const COUNT = 15;
+  const mesh = useRef<THREE.InstancedMesh>(null);
+  const geometry = useMemo(() => new RoundedBoxGeometry(1, 0.17, 0.17, 3, 0.07), []);
+  const material = useMemo(() => {
+    const m = metal("#ffffff", 0.24);
+    m.metalness = 0.75;
+    return m;
+  }, []);
+  const rows = useMemo(() => {
+    // Indents and lengths that read as a function body.
+    const indent = [0, 1, 1, 2, 2, 3, 3, 2, 1, 1, 2, 2, 3, 1, 0];
+    const length = [2.6, 1.7, 2.1, 1.5, 2, 1.3, 1.7, 0.7, 1.2, 2.3, 1.4, 1.8, 1.1, 1.6, 0.5];
+    return indent.map((n, i) => ({ x: -1.6 + n * 0.36 + length[i] / 2, width: length[i] }));
+  }, []);
+  const tools = useMemo(
+    () => ({
+      m: new THREE.Matrix4(),
+      c: new THREE.Color(),
+      base: new THREE.Color("#93a8ff"),
+      lit: new THREE.Color("#7ff4ff").multiplyScalar(2.2),
+    }),
+    [],
+  );
+  const speech = useRef(0.4);
+  useAnimation((t, dt) => {
+    const target = mesh.current;
+    if (!target) return;
+    const goal = excite.current > 0.5 || t % 9 > 4.5 ? 1 : 0;
+    speech.current = dt === 0 ? goal : THREE.MathUtils.damp(speech.current, goal, 2.6, dt);
+    const { m, c, base, lit } = tools;
+    const cursor = (t * 2.2) % (COUNT + 3);
+    rows.forEach((row, i) => {
+      const k = i / (COUNT - 1);
+      const envelope = Math.sin(k * Math.PI) ** 0.8;
+      const wave = 0.3 + envelope * (1.5 + 1.3 * Math.sin(t * 3.1 + i * 1.7) * Math.cos(t * 1.9 + i * 0.6));
+      const width = THREE.MathUtils.lerp(row.width, wave, speech.current);
+      const x = THREE.MathUtils.lerp(row.x, 0, speech.current);
+      m.makeScale(width, 1, 1).setPosition(x, (0.5 - k) * 4, 0);
+      target.setMatrixAt(i, m);
+      const near = Math.exp(-((i - cursor) ** 2) / 0.5) * (1 - speech.current) + speech.current * envelope * 0.45;
+      target.setColorAt(i, c.copy(base).lerp(lit, near));
+    });
+    target.instanceMatrix.needsUpdate = true;
+    if (target.instanceColor) target.instanceColor.needsUpdate = true;
+  }, 1);
+  return (
+    <group rotation={[0.1, -0.5, 0.06]}>
+      <instancedMesh ref={mesh} args={[geometry, material, COUNT]} frustumCulled={false} />
+    </group>
+  );
+}
+
+function bubble(width: number, height: number, tail: 1 | -1) {
+  const w = width / 2;
+  const h = height / 2;
+  const r = h * 0.62;
+  const s = new THREE.Shape();
+  s.moveTo(-w + r, h);
+  s.lineTo(w - r, h);
+  s.quadraticCurveTo(w, h, w, h - r);
+  s.lineTo(w, -h + r);
+  if (tail === 1) {
+    s.lineTo(w + 0.12, -h - 0.38);
+    s.lineTo(w - r, -h);
+  } else {
+    s.quadraticCurveTo(w, -h, w - r, -h);
+  }
+  s.lineTo(-w + r, -h);
+  if (tail === -1) {
+    s.lineTo(-w - 0.12, -h - 0.38);
+    s.lineTo(-w, -h + r);
+  } else {
+    s.quadraticCurveTo(-w, -h, -w, -h + r);
+  }
+  s.lineTo(-w, h - r);
+  s.quadraticCurveTo(-w, h, -w + r, h);
+  const g = new THREE.ExtrudeGeometry(s, { depth: 0.3, bevelEnabled: true, bevelSize: 0.09, bevelThickness: 0.09, bevelSegments: 5, curveSegments: 20 });
+  g.translate(0, 0, -0.15);
+  return g;
+}
+
+/** Two people talking. The dots in front are the reply being typed. */
+export function Bubbles({ excite }: { excite: Excite }) {
+  const front = useRef<THREE.Group>(null);
+  const back = useRef<THREE.Group>(null);
+  const dots = useRef<(THREE.Mesh | null)[]>([]);
+  const { near, far, nearMetal, farMetal } = useMemo(() => {
+    const nearMetal = metal("#a274f0", 0.22);
+    // Flat faces can reflect nothing but the dark, so the far one carries its own colour.
+    const farMetal = metal("#37c4dc", 0.34);
+    farMetal.metalness = 0.55;
+    farMetal.emissive.set("#0f6f8c");
+    farMetal.emissiveIntensity = 0.4;
+    nearMetal.emissive.set("#5a1fd0");
+    nearMetal.emissiveIntensity = 0.45;
+    return { near: bubble(2.9, 1.65, -1), far: bubble(2.3, 1.3, 1), nearMetal, farMetal };
+  }, []);
+  useAnimation((t) => {
+    const lift = excite.current;
+    front.current?.position.set(-0.45 - lift * 0.1, -0.6 + Math.sin(t * 0.9) * 0.08, 0.55 + lift * 0.25);
+    front.current?.rotation.set(0.05, 0.38 + Math.sin(t * 0.5) * 0.12, 0.04);
+    back.current?.position.set(0.7 + lift * 0.1, 1.15 + Math.sin(t * 0.9 + 1.6) * 0.09, -0.55);
+    back.current?.rotation.set(-0.05, -0.32 + Math.sin(t * 0.45 + 1) * 0.12, -0.05);
+    dots.current.forEach((dot, i) => {
+      const hop = Math.max(0, Math.sin(t * (3.4 + lift * 1.6) - i * 0.8));
+      dot?.position.set((i - 1) * 0.62, hop * 0.24 - 0.04, 0.36);
+    });
+  }, 0.6);
+  return (
+    <group>
+      <group ref={back}>
+        <mesh geometry={far} material={farMetal} />
+      </group>
+      <group ref={front}>
+        <mesh geometry={near} material={nearMetal} />
+        {[0, 1, 2].map((i) => (
+          <mesh
+            key={i}
+            ref={(el) => {
+              dots.current[i] = el;
+            }}
+          >
+            <sphereGeometry args={[0.17, 24, 18]} />
+            <meshBasicMaterial color="#d9fbff" toneMapped={false} />
+          </mesh>
+        ))}
+      </group>
+    </group>
+  );
+}

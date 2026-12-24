@@ -96,6 +96,27 @@ function Grading({ records, chunks, accent }: { records: number; chunks: number;
   );
 }
 
+function Stages({ steps, accent }: { steps: string[]; accent: string }) {
+  return (
+    <ol className="grid grid-cols-3 gap-2">
+      {steps.map((s, i) => (
+        <li key={s}>
+          <motion.span
+            aria-hidden
+            className="block h-2.5 origin-left rounded-full"
+            style={{ background: accent }}
+            initial={{ opacity: 0.18 }}
+            whileInView={{ opacity: 1 }}
+            viewport={once}
+            transition={{ duration: 0.35, delay: 0.3 + i * 0.45 }}
+          />
+          <span className="wide mt-3 block text-lg sm:text-xl">{s}</span>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
 export function Evidence({ data, accent }: { data: EvidenceData; accent: string }) {
   return (
     <figure className="flex flex-col-reverse gap-4">
@@ -106,6 +127,7 @@ export function Evidence({ data, accent }: { data: EvidenceData; accent: string 
       {data.kind === "lift" && <Lift rows={data.rows} accent={accent} />}
       {data.kind === "runs" && <Runs total={data.total} unit={data.unit} accent={accent} />}
       {data.kind === "grading" && <Grading records={data.records} chunks={data.chunks} accent={accent} />}
+      {data.kind === "stages" && <Stages steps={data.steps} accent={accent} />}
     </figure>
   );
 }

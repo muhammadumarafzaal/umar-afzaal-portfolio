@@ -9,7 +9,7 @@ const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-
 
 const title = "Muhammad Umar Afzaal | AI Engineer, LLMOps and Agentic Systems";
 const description =
-  "AI Engineer in Lahore building agentic systems, RAG pipelines and LLM applications. See Isnad AI, PatchPilot, ClinicAI and SafeHire, with measured results.";
+  "AI Engineer in Lahore building agentic systems, RAG pipelines and LLM applications. See Isnad AI, PatchPilot, CodeMind AI and more, with measured results.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

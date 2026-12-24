@@ -104,10 +104,10 @@ export function Work() {
     <section id="work" aria-labelledby="work-title" className="relative">
       <div className="shell relative z-10 pb-4 pt-24 md:pt-32">
         <h2 id="work-title" className="wide max-w-[14em] text-title">
-          Four systems, measured
+          Six systems, up close
         </h2>
         <p className="mt-5 max-w-[36rem] text-lead text-soft">
-          Each one ships with its own proof: a benchmark, a hidden-test harness, graded retrieval or a security suite.
+          Agents, retrieval and full-stack products. Where a system has been tested or benchmarked, the figures are on its card.
         </p>
       </div>
       <div className="relative">
@@ -132,7 +132,7 @@ export function Work() {
 
 function FallbackStills() {
   return (
-    <div className="absolute inset-0 grid grid-cols-2 opacity-60 split:left-1/2">
+    <div className="absolute inset-0 grid grid-cols-2 grid-rows-3 opacity-60 split:left-1/2">
       {projects.map((p) => (
         <div key={p.id} className="relative">
           <Still name={p.id} />

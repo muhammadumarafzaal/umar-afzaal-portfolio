@@ -1,9 +1,12 @@
 import { MotionConfig } from "framer-motion";
 import { Assistant } from "@/components/chat/assistant";
+import { Builds } from "@/components/sections/builds";
 import { Contact } from "@/components/sections/contact";
 import { Experience } from "@/components/sections/experience";
 import { Header } from "@/components/sections/header";
 import { Hero } from "@/components/sections/hero";
+import { Repositories } from "@/components/sections/repositories";
+import { Research } from "@/components/sections/research";
 import { Systems } from "@/components/sections/systems";
 import { Work } from "@/components/sections/work";
 import { SmoothScroll } from "@/components/ui/smooth-scroll";
@@ -21,6 +24,9 @@ export default function Home() {
         <Hero />
         <Systems />
         <Work />
+        <Builds />
+        <Research />
+        <Repositories />
         <Experience />
         <Contact />
       </main>

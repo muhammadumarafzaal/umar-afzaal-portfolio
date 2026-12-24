@@ -166,6 +166,18 @@
     border-color: #ff8ba0;
   }
 
+  /* Cards line up with the page margin but slide to the edge of the screen. */
+  .repo-track {
+    --gutter: calc(max(0px, (100% - 88rem) / 2) + clamp(1.25rem, 4.5vw, 4.5rem));
+    padding-inline: var(--gutter);
+    scroll-padding-inline: var(--gutter);
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+  }
+  .repo-track:focus-visible {
+    outline-offset: -3px;
+  }
+
   .answer > * + * {
     margin-top: 0.65rem;
   }

@@ -1,0 +1,401 @@
+[
+  {
+    "name": "codemind-ai",
+    "text": "Live voice coding agent, in development. Talk to it while you code.",
+    "language": "Python",
+    "url": "https://github.com/muhammadumarafzaal/codemind-ai",
+    "updated": "2026-12-24"
+  },
+  {
+    "name": "PatchPilot",
+    "text": "Autonomous bug-fixing agent. Give it a GitHub issue.",
+    "language": "Python",
+    "url": "https://github.com/muhammadumarafzaal/PatchPilot",
+    "updated": "2026-12-14"
+  },
+  {
+    "name": "isnad-ai",
+    "text": "Multilingual agentic RAG assistant. Ask about hadith in English, Urdu, Roman Urdu or Arabic.",
+    "language": "Python",
+    "url": "https://github.com/muhammadumarafzaal/isnad-ai",
+    "updated": "2026-12-12"
+  },
+  {
+    "name": "safehire-secdev",
+    "text": "Secure recruitment portal, team of 2. A hiring portal built to be attacked.",
+    "language": "JavaScript",
+    "url": "https://github.com/muhammadumarafzaal/safehire-secdev",
+    "live": "https://safehire-secdev.vercel.app",
+    "updated": "2026-12-06"
+  },
+  {
+    "name": "team-mcp-hub",
+    "text": "Remote MCP server that gives a team's AI clients the same tools, prompts and notes, behind token sign-in.",
+    "language": "Python",
+    "url": "https://github.com/muhammadumarafzaal/team-mcp-hub",
+    "updated": "2026-11-22"
+  },
+  {
+    "name": "Reinforcement-Learning-Transformers",
+    "text": "Can a Transformer policy trained with REINFORCE pick the five most influential people in a workplace network?",
+    "language": "Python",
+    "url": "https://github.com/muhammadumarafzaal/Reinforcement-Learning-Transformers",
+    "updated": "2026-11-11"
+  },
+  {
+    "name": "InformationDiffusion-SocialNetworks",
+    "text": "Recommenders and spreading models written from scratch on Epinions data: 10,706 users and 8,945 items, with 84 unit tests behind the numbers.",
+    "language": "Python",
+    "url": "https://github.com/muhammadumarafzaal/InformationDiffusion-SocialNetworks",
+    "updated": "2026-10-19"
+  },
+  {
+    "name": "crewai-research-writer",
+    "text": "An autonomous, multi-agent AI pipeline built with CrewAI's declarative JSON-first architecture.",
+    "language": "Other",
+    "url": "https://github.com/muhammadumarafzaal/crewai-research-writer",
+    "updated": "2026-10-14"
+  },
+  {
+    "name": "llm-engineering",
+    "text": "Modern Generative AI has evolved beyond single API prompts into distributed, multimodal, and autonomous agentic systems.",
+    "language": "Jupyter Notebook",
+    "url": "https://github.com/muhammadumarafzaal/llm-engineering",
+    "updated": "2026-10-12"
+  },
+  {
+    "name": "game-store-website",
+    "text": "A modern, professional e-commerce platform for video games.",
+    "language": "Python",
+    "url": "https://github.com/muhammadumarafzaal/game-store-website",
+    "updated": "2026-08-19"
+  },
+  {
+    "name": "ClinicAI-CRAG",
+    "text": "Corrective RAG clinical assistant. Answers clinical questions from real transcriptions, and doubts its own search results.",
+    "language": "Python",
+    "url": "https://github.com/muhammadumarafzaal/ClinicAI-CRAG",
+    "updated": "2026-08-15"
+  },
+  {
+    "name": "n8n-automation-workflows",
+    "text": "A production-ready repository containing advanced, production-tested n8n automation workflows.",
+    "language": "Python",
+    "url": "https://github.com/muhammadumarafzaal/n8n-automation-workflows",
+    "updated": "2026-08-12"
+  },
+  {
+    "name": "node-express-mongodb",
+    "text": "This workspace tracks my complete hands-on learning journey through Node.js, Express.js, databases (MySQL, Sequelize ORM), authentication mechanics, security protocols…",
+    "language": "JavaScript",
+    "url": "https://github.com/muhammadumarafzaal/node-express-mongodb",
+    "updated": "2026-08-11"
+  },
+  {
+    "name": "Ecommerce-JavaScript",
+    "text": "StyleHub is a high-performance, responsive e-commerce web application meticulously crafted with Vanilla JavaScript, HTML5, and CSS3.",
+    "language": "HTML",
+    "url": "https://github.com/muhammadumarafzaal/Ecommerce-JavaScript",
+    "live": "https://ecommerce-java-script-khaki.vercel.app",
+    "updated": "2026-08-06"
+  },
+  {
+    "name": "ml-fastapi-fundamentals",
+    "text": "This workspace contains a collection of Python-based applications designed to showcase production-grade implementations of FastAPI, Pydantic validation, Machine Learning…",
+    "language": "Jupyter Notebook",
+    "url": "https://github.com/muhammadumarafzaal/ml-fastapi-fundamentals",
+    "updated": "2026-08-05"
+  },
+  {
+    "name": "pydantic-fundamentals",
+    "text": "A professional guide and reference repository containing practical code examples for Pydantic v2 core features.",
+    "language": "Python",
+    "url": "https://github.com/muhammadumarafzaal/pydantic-fundamentals",
+    "updated": "2026-08-04"
+  },
+  {
+    "name": "Deep-Research-Agent",
+    "text": "Search, reader, writer and critic agents that turn a topic into a reviewed report.",
+    "language": "JavaScript",
+    "url": "https://github.com/muhammadumarafzaal/Deep-Research-Agent",
+    "updated": "2026-07-31"
+  },
+  {
+    "name": "BlogWriting-Agent-Langgraph",
+    "text": "An autonomous, multi-agent blog generation architecture built with LangGraph, LangChain, and Google Gemini.",
+    "language": "Jupyter Notebook",
+    "url": "https://github.com/muhammadumarafzaal/BlogWriting-Agent-Langgraph",
+    "updated": "2026-07-30"
+  },
+  {
+    "name": "chatverse-realtime-chat",
+    "text": "Real-time MERN chat app. Private and group chat on MongoDB, Express, React and Node.js.",
+    "language": "JavaScript",
+    "url": "https://github.com/muhammadumarafzaal/chatverse-realtime-chat",
+    "updated": "2026-07-29"
+  },
+  {
+    "name": "VoiceAgent",
+    "text": "Spoken assistant that joins AssemblyAI speech recognition, a LangChain agent and Cartesia speech.",
+    "language": "Python",
+    "url": "https://github.com/muhammadumarafzaal/VoiceAgent",
+    "updated": "2026-07-27"
+  },
+  {
+    "name": "DeepAgent",
+    "text": "A professional, feature-rich workspace demonstrating the capabilities of the DeepAgents SDK integrated with LangChain, LangGraph, and Streamlit.",
+    "language": "Jupyter Notebook",
+    "url": "https://github.com/muhammadumarafzaal/DeepAgent",
+    "updated": "2026-07-24"
+  },
+  {
+    "name": "multi-agent-assistant-hub",
+    "text": "Two LangGraph patterns side by side: a supervisor with human approval, and a support state machine.",
+    "language": "Python",
+    "url": "https://github.com/muhammadumarafzaal/multi-agent-assistant-hub",
+    "updated": "2026-07-23"
+  },
+  {
+    "name": "Advanced-Local-RAG-Insurellm",
+    "text": "An enterprise-grade, localized Retrieval-Augmented Generation (RAG) platform optimized for private context retrieval, semantic indexing, and multi-stage query…",
+    "language": "Jupyter Notebook",
+    "url": "https://github.com/muhammadumarafzaal/Advanced-Local-RAG-Insurellm",
+    "updated": "2026-07-19"
+  },
+  {
+    "name": "SMD-Practice",
+    "text": "Native Android apps in Kotlin and Java: Firebase sign-in and data, REST APIs, fragments and RecyclerView lists.",
+    "language": "Kotlin",
+    "url": "https://github.com/muhammadumarafzaal/SMD-Practice",
+    "updated": "2026-07-15"
+  },
+  {
+    "name": "Software-Construction-and-Development",
+    "text": "This repository serves as a portfolio of the assignments, projects, and homework tasks completed during the semester.",
+    "language": "Java",
+    "url": "https://github.com/muhammadumarafzaal/Software-Construction-and-Development",
+    "updated": "2026-07-12"
+  },
+  {
+    "name": "React-Journey",
+    "text": "This project serves as a comprehensive collection of my learnings, tutorials, and practical projects developed during my 3rd semester.",
+    "language": "JavaScript",
+    "url": "https://github.com/muhammadumarafzaal/React-Journey",
+    "updated": "2026-06-25"
+  },
+  {
+    "name": "sentiment-analysis",
+    "text": "SentimentAI is a robust, full-stack Product Intelligence Dashboard designed to transform raw Amazon customer feedback into actionable business insights.",
+    "language": "HTML",
+    "url": "https://github.com/muhammadumarafzaal/sentiment-analysis",
+    "updated": "2026-06-01"
+  },
+  {
+    "name": "Data-Structures-and-Algorithms",
+    "text": "A comprehensive repository of Data Structure and Algorithm implementations in C++.",
+    "language": "C++",
+    "url": "https://github.com/muhammadumarafzaal/Data-Structures-and-Algorithms",
+    "updated": "2026-05-29"
+  },
+  {
+    "name": "DataScience-Assignment2",
+    "text": "This repository contains the pipeline and dashboard for the Urban Environmental Intelligence Challenge.",
+    "language": "Python",
+    "url": "https://github.com/muhammadumarafzaal/DataScience-Assignment2",
+    "updated": "2026-05-15"
+  },
+  {
+    "name": "Expense-Tracker-ReactJs",
+    "text": "React expense tracker with charts, filters and CSV export.",
+    "language": "JavaScript",
+    "url": "https://github.com/muhammadumarafzaal/Expense-Tracker-ReactJs",
+    "live": "https://expense-tracker-react-js-alpha.vercel.app",
+    "updated": "2026-05-14"
+  },
+  {
+    "name": "frontend-projects-collection",
+    "text": "This repository showcases my journey as a developer, featuring a diverse range of applications from basic HTML/CSS layouts to complex MERN stack applications and modern…",
+    "language": "HTML",
+    "url": "https://github.com/muhammadumarafzaal/frontend-projects-collection",
+    "updated": "2026-05-13"
+  },
+  {
+    "name": "Object-Oriented-Programming",
+    "text": "This repository contains a comprehensive collection of my coursework, projects, and assignments completed during my 3rd semester.",
+    "language": "C++",
+    "url": "https://github.com/muhammadumarafzaal/Object-Oriented-Programming",
+    "updated": "2026-05-12"
+  },
+  {
+    "name": "Ecommerce-app-React",
+    "text": "React storefront with search, a saved cart, a wishlist and multi-step checkout.",
+    "language": "JavaScript",
+    "url": "https://github.com/muhammadumarafzaal/Ecommerce-app-React",
+    "live": "https://ecommerce-app-react-psi.vercel.app",
+    "updated": "2026-05-06"
+  },
+  {
+    "name": "Weather-Application",
+    "text": "",
+    "language": "HTML",
+    "url": "https://github.com/muhammadumarafzaal/Weather-Application",
+    "live": "https://weather-application-lilac-theta.vercel.app",
+    "updated": "2026-05-06"
+  },
+  {
+    "name": "JavaScript",
+    "text": "This repository serves as a professional portfolio of modern JavaScript development, covering everything from core fundamentals to advanced asynchronous programming and…",
+    "language": "JavaScript",
+    "url": "https://github.com/muhammadumarafzaal/JavaScript",
+    "updated": "2026-05-04"
+  },
+  {
+    "name": "pediatric-diabetes-ml",
+    "text": "Rebuilds a 2026 Scientific Reports method on its public datasets, then extends it with a residual network and engineered clinical features.",
+    "language": "Python",
+    "url": "https://github.com/muhammadumarafzaal/pediatric-diabetes-ml",
+    "updated": "2026-05-03"
+  },
+  {
+    "name": "DataScience-Project-Phase2",
+    "text": "This repository contains a full codebase replication of the Pediatric diabetes prediction using machine learning methodology published in Scientific Reports (Nature…",
+    "language": "Python",
+    "url": "https://github.com/muhammadumarafzaal/DataScience-Project-Phase2",
+    "updated": "2026-05-03"
+  },
+  {
+    "name": "shopping-cart-react",
+    "text": "A premium, professional shopping cart experience featuring 3D product visualization and Higher Order Components (HOCs) for logic reuse.",
+    "language": "JavaScript",
+    "url": "https://github.com/muhammadumarafzaal/shopping-cart-react",
+    "updated": "2026-05-02"
+  },
+  {
+    "name": "ai-productivity-dashboard-react",
+    "text": "A modern, AI-powered productivity dashboard built with React, Vite, and Tailwind CSS.",
+    "language": "JavaScript",
+    "url": "https://github.com/muhammadumarafzaal/ai-productivity-dashboard-react",
+    "live": "https://ai-productivity-dashboard-react.vercel.app",
+    "updated": "2026-05-02"
+  },
+  {
+    "name": "HSRIS-Ticket-Retrieval-NLP",
+    "text": "HSRIS is a high-performance customer support ticket retrieval and classification system built from first principles.",
+    "language": "Jupyter Notebook",
+    "url": "https://github.com/muhammadumarafzaal/HSRIS-Ticket-Retrieval-NLP",
+    "updated": "2026-05-01"
+  },
+  {
+    "name": "quickpos-landing-page",
+    "text": "A beautiful, responsive, single-page landing website for QuickPOS, built with PHP and Vanilla CSS.",
+    "language": "PHP",
+    "url": "https://github.com/muhammadumarafzaal/quickpos-landing-page",
+    "updated": "2026-04-21"
+  },
+  {
+    "name": "DataScience-Project",
+    "text": "This repository contains a full codebase replication of the Pediatric diabetes prediction using machine learning methodology published in Scientific Reports (Nature…",
+    "language": "Python",
+    "url": "https://github.com/muhammadumarafzaal/DataScience-Project",
+    "updated": "2026-04-19"
+  },
+  {
+    "name": "Parallel-Distributed-Computing",
+    "text": "An interactive web application that simulates and visualizes circular q-shift on a 2D mesh network topology.",
+    "language": "JavaScript",
+    "url": "https://github.com/muhammadumarafzaal/Parallel-Distributed-Computing",
+    "live": "https://parallel-distributed-computing-pi.vercel.app",
+    "updated": "2026-04-16"
+  },
+  {
+    "name": "spm-jira-github-integration",
+    "text": "This project is a GitHub Action that integrates with Jira to create issues based on GitHub events.",
+    "language": "Other",
+    "url": "https://github.com/muhammadumarafzaal/spm-jira-github-integration",
+    "updated": "2026-04-08"
+  },
+  {
+    "name": "Job-Application-Portal",
+    "text": "Three-step Express application form that saves progress in the session, so applicants can finish later.",
+    "language": "EJS",
+    "url": "https://github.com/muhammadumarafzaal/Job-Application-Portal",
+    "updated": "2026-03-14"
+  },
+  {
+    "name": "Movie-Explorer-ReactJs",
+    "text": "A modern, responsive movie exploration application built with React, featuring real-time movie search powered by the OMDb API.",
+    "language": "CSS",
+    "url": "https://github.com/muhammadumarafzaal/Movie-Explorer-ReactJs",
+    "updated": "2026-03-12"
+  },
+  {
+    "name": "DataScience",
+    "text": "A high-fidelity analytical engine investigating the structural integrity and fiscal impact of Manhattan's Congestion Relief Zone.",
+    "language": "Python",
+    "url": "https://github.com/muhammadumarafzaal/DataScience",
+    "updated": "2026-02-06"
+  },
+  {
+    "name": "SQE-PROJECT",
+    "text": "This is a comprehensive Web UI Test Automation Framework built using Selenium WebDriver, Java, Cucumber BDD, and TestNG.",
+    "language": "Java",
+    "url": "https://github.com/muhammadumarafzaal/SQE-PROJECT",
+    "updated": "2026-02-04"
+  },
+  {
+    "name": "arabic-prose-management-system",
+    "text": "A comprehensive software solution designed for managing and analyzing Arabic prose.",
+    "language": "Java",
+    "url": "https://github.com/muhammadumarafzaal/arabic-prose-management-system",
+    "updated": "2026-02-04"
+  },
+  {
+    "name": "Assembly-Language",
+    "text": "",
+    "language": "Assembly",
+    "url": "https://github.com/muhammadumarafzaal/Assembly-Language",
+    "updated": "2026-01-27"
+  },
+  {
+    "name": "ContactApp",
+    "text": "Contact manager on Node.js, Express and MongoDB, with validation and pagination.",
+    "language": "EJS",
+    "url": "https://github.com/muhammadumarafzaal/ContactApp",
+    "updated": "2026-01-27"
+  },
+  {
+    "name": "DATABASE-",
+    "text": "",
+    "language": "TSQL",
+    "url": "https://github.com/muhammadumarafzaal/DATABASE-",
+    "updated": "2026-01-24"
+  },
+  {
+    "name": "Programming-Fundamentals",
+    "text": "",
+    "language": "C++",
+    "url": "https://github.com/muhammadumarafzaal/Programming-Fundamentals",
+    "updated": "2026-01-24"
+  },
+  {
+    "name": "Mini-Intagram-using-DataStructures-",
+    "text": "",
+    "language": "C++",
+    "url": "https://github.com/muhammadumarafzaal/Mini-Intagram-using-DataStructures-",
+    "updated": "2026-01-21"
+  },
+  {
+    "name": "TodoList-using-Reactjs",
+    "text": "",
+    "language": "CSS",
+    "url": "https://github.com/muhammadumarafzaal/TodoList-using-Reactjs",
+    "updated": "2026-01-20"
+  },
+  {
+    "name": "React-Form-Handling",
+    "text": "The React Compiler is not enabled on this template because of its impact on dev & build performances.",
+    "language": "JavaScript",
+    "url": "https://github.com/muhammadumarafzaal/React-Form-Handling",
+    "updated": "2026-01-20"
+  }
+]

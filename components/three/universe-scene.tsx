@@ -4,19 +4,21 @@ import { useFrame, useThree } from "@react-three/fiber";
 import { useMemo, useRef, type RefObject } from "react";
 import * as THREE from "three";
 import { projects, type ProjectId } from "@/lib/portfolio";
-import { Chain, Patch, Pulse, Shell, type Excite } from "./project-objects";
+import { Bubbles, Chain, Lines, Patch, Pulse, Shell, type Excite } from "./project-objects";
 import { pointer, Scene, useStill } from "./scene";
 import { Dust, Glow, Studio } from "./studio";
 
 const objects: Record<ProjectId, (props: { excite: Excite }) => React.ReactNode> = {
   isnad: Chain,
   patchpilot: Patch,
+  codemind: Lines,
   clinic: Pulse,
+  chatverse: Bubbles,
   safehire: Shell,
 };
 
 export interface UniverseState {
-  /** Which chapter is centred, as a continuous number from 0 to 3. */
+  /** Which chapter is centred, as a continuous number from 0 to the last project. */
   progress: number;
   hovered: ProjectId | null;
 }
